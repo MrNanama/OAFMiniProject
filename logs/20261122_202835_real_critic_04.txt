@@ -1,0 +1,35 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` with the review of all 104 trials. I ran nothing and edited no other file. I didn't read `README.md`, so the proposed configs still need checking against the allowed ranges.
+
+1. **KEEP decisions:**
+   - Only trial 13 (SPY/IEF, S 0.4546) is a real KEEP. Trial 1 is the automatic baseline KEEP, which only started the ratchet.
+   - Trial 13 rests on one significant fold: 2009-14 is the only fold above 1.5. S is set by the weak, proxy-data 1997-02 fold.
+   - Without the top five events the mean drops from 40 to 18 bps, so a few events carry it. One day of signal age moves S by about 0.4.
+   - About 25 trials score above the -0.08 validation line, so that line no longer filters anything.
+   - The notes' favoured configs (trials 83, 85, 93, 104) are not KEEPs either, but they have the same weaknesses.
+
+2. **Branches:**
+   - Under-explored: no trial targets why nothing works before 2009.
+   - Under-explored: the account A gain arrives on a single day (pre3 7.7 bps versus pre4 30.8 bps), and nothing checks whether that day is a calendar artefact.
+   - Closed too early: quarterly, because every run has only 47 events and used a window built for monthly flows.
+   - Closed too early: threshold, which is untestable at these event counts rather than wrong.
+   - Over-explored: H3, maturity and `leg_balance`.
+
+3. **Parameter fishing:**
+   - The quarter-end exclusion family (trials 83-85, 89-93) is a sample-chosen cut that runs against the literature.
+   - Threshold tweaks (trials 56, 63, 95) were made to pass the event-count gates.
+   - Trial 92's own wrong-if fired and was still called "consistent".
+   - Trial 61's journal config (pre3, offset 4) doesn't match the notes (pre5), so the non-monotone dose-response claim that rests on it is unsupported.
+
+4. **Next trials:**
+   - **A:** TLT at pre4 with signal offset 6, to test whether offset 7 is a spike.
+   - **B:** quarter-end months with `qtd_drift` at pre8 and offset 9, an earlier window for quarterly rebalancers.
+   - **C:** a clean `min_abs_signal` 0.01 dose-response point at pre4 offset 7.
+   - Each has a prior and a wrong-if.
+
+I left out item 5 from `program.md`'s critic prompt because your prompt lists four items. The file says so, and I can add it if you want.

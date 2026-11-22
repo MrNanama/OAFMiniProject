@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Not versioned on this branch: market data, per-trial result folders, holdout
+data/
+results/
+calib/
+month_end_data/

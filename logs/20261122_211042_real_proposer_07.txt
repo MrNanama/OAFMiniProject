@@ -1,0 +1,24 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 160 --output-format text --allowedTools Bash(python run_trial.py) Bash(python run_trial.py *) Read Edit(./candidate.json) Write(./candidate.json) Edit(./notes.md) Write(./notes.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+I ran 25 counted trials (130–154), so the harness total is 154/300. The budget isn't exhausted, so I did not write the Final report. I appended a "Session 6 summary" and an updated prior table to `notes.md` instead.
+
+**Results**
+- **No KEEP.** The best S is still 0.45 (trial 13). The highest this session was 0.40 (trial 150, SPY/IEF at 4 days before month-end, signal offset 9). I didn't select trials by S.
+- **Timing:** with the signal age held fixed, the best entry stays at 4 days before month-end. Longer windows pick up generic reversal, with placebo t of 1.5 to 1.7 on TLT.
+- **Pressure:** with TLT, the pre-month-end gain is real but sits between the closes of day −4 and day −3. With IEF the bond leg flips sign across windows, so there is no bond-leg pressure.
+- **Maturity:** bond-leg bps are stable (TLT, about 26 to 31, above IEF, about 2 to 6, above SHY, about −5), but the S ordering is not. SHY and IEF score at or above TLT in most matched sets.
+- **Quarterly and threshold:** both wrong again. Quarter-end gave 7 and 20 bps, and the threshold run gave 43.7 bps against 68.7 for the calendar baseline, with a negative ex-top5.
+- **Sizing and leg balance:** these hold for TLT and are weaker for IEF. Several clauses held only narrowly (leg-balance fold at the 0.3 line, scale=signal at +0.29), and I recorded them as thin rather than rounding up.
+- **Everything still depends on 2009–14.** The earlier folds stay weak in every configuration.
+
+**Process notes**
+- My first call in trial 130 piped the output through grep. That broke the "nothing chained" tool rule and was denied. I re-ran it as a plain `python run_trial.py` with no change to the result.
+- Two configs were refused as duplicates and not counted (trials 74 and 103).
+- `critique.md` is unchanged since the last session, whose notes already addressed it.
+
+Everything is in `notes.md`.

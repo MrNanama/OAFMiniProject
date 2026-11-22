@@ -1,0 +1,33 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 160 --output-format text --allowedTools Bash(python run_trial.py) Bash(python run_trial.py *) Read Edit(./candidate.json) Write(./candidate.json) Edit(./notes.md) Write(./notes.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+I ran 25 counted trials (155–179, harness total 179/300). The budget is not exhausted, so I did not write the Final report. I added a Session 7 summary and a prior table to `notes.md`.
+
+- **No new KEEP.** Best S is still 0.45 (trial 13). The highest this session was 0.48 (trial 162), which doesn't clear the 0.2 margin. It rests on the same 2009–2014 fold plus a quarter-end filter that I found in-sample.
+- **Critic's three trials:**
+  - **Trial A (155):** the non-quarter-end gain on TLT held at a different signal age. Mean was 94 bps, 2009–14 t was 3.92, and placebo was clean.
+  - **Trial B (156):** a one-day pressure window was not supported. Dropping day −4 removes only about 28% of the mean.
+  - **Trial C (157):** the day-1 reversal held. Mean was 35 bps and 2009–14 t was 3.68, but the placebo t of −1.29 fell outside my ±1 band.
+- **Still a 2009–2014 result.** The 1997–2002 fold stayed at 0.1–0.9 in nearly every config, and 2003–2008 at 1.2–1.9.
+- **Prior tags:**
+
+  | branch | tag |
+  |---|---|
+  | maturity | wrong |
+  | threshold | wrong (nine settings, closed) |
+  | leg_balance | wrong as written, TLT/IEF clauses hold |
+  | quarterly | wrong for IEF, inconclusive for TLT |
+  | H1 | depends on window |
+  | H2 | holds at fixed offset |
+  | H3 | holds, but the "within 10 bps" clause missed |
+  | sizing | inconclusive |
+
+- **Process slips:**
+  - My first call of trial 155 was piped, which breaks the "nothing chained" rule. It was denied and re-run plainly.
+  - Trial 169 was a wasted counted trial. `mtd_drift` and `target_stock_weight` change nothing without `scale="signal"` or `min_abs_signal`, so it reproduced trial 155.
+  - Five attempts were duplicates and one was refused, so none were counted.
+- **Engine requests added:** a split by the sign of the month-to-date gap (stocks won vs bonds won), and a check that rejects config keys that change nothing.

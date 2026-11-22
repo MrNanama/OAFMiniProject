@@ -1,0 +1,5 @@
+{
+  "branch": "sizing",
+  "hypothesis": "Sizing prior / front-loading (days 1-2 hold two-thirds of reversal; wrong if mean < 70 bps): critic trial 3, SPY/TLT account C pre6 post2 signal_offset 7 min_abs_signal 0.01. Predict mean >= 80 bps, m10 < 0.31, 2009-14 t >= 2.9; kill: mean < 70 or m10 > 0.5.",
+  "config": {"stock": "SPY", "bond": "TLT", "pre_days": 6, "post_days": 2, "signal_offset": 7, "min_abs_signal": 0.01}
+}

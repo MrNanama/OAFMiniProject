@@ -1,0 +1,32 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I've overwritten `critique.md` with all four sections. I ran nothing and edited no other file.
+
+1. **KEEP decisions:** Only trial 13 (SPY/IEF, S = 0.45) matters, since trial 1 was an automatic KEEP as the first scored trial.
+   - S is set by a fold with t = 0.74.
+   - Only the 2009–2014 fold is strong (t = 2.82).
+   - The mean without the top 5 events is 18.5 bps, against 40.4 bps with them.
+   - The bond leg is only 1.6 bps, so what's left looks like generic SPY reversal.
+   - The SHY trial (S = 0.48) has the same weaknesses.
+2. **Under-explored branches:**
+   - **H2 timing:** The sweep ran only at `signal_offset` = 11, where the early folds are near zero. Nothing ran around the best candidate's offset of 6.
+   - **Threshold:** It was dropped after two bands.
+   - **Quarterly:** It got one trial, and the quarter-end anomaly is still unexplained.
+   - **IEF reversal (H3):** It has one weak trial.
+   - **`target_stock_weight`:** It has never been varied.
+3. **Parameter fishing:**
+   - The move to IEF and then SHY was driven by S, not by the maturity prior.
+   - The `min_abs_signal` cut-offs were picked to hit a target share of events.
+   - The threshold band was lowered until the event-count gate passed.
+   - The non-quarter-end subset was chosen after seeing quarter-end results.
+   - Offset 11 was picked from one fold's result.
+4. **Next trials:**
+   - **IEF timing:** SPY/IEF at `pre_days` 4, then 6, with offset 6, to see whether S = 0.45 is a plateau or a spike.
+   - **TLT sizing:** SPY/TLT with `min_abs_signal` = 0.02, to see whether the bond leg grows with drift as the rebalancing story predicts.
+   - **Threshold band:** SPY/IEF threshold with band 0.03, between the two bands that failed.
+
+I covered the four items you listed, not the fifth item in `program.md`. That one asks which `notes.md` conclusions claim a prior holds when the thresholds weren't met. I only touched it briefly: the maturity "prior wrong" tag was assigned on the S ordering, and the stated wrong-if clauses weren't triggered.

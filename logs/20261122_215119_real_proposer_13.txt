@@ -1,0 +1,20 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 160 --output-format text --allowedTools Bash(python run_trial.py) Bash(python run_trial.py *) Read Edit(./candidate.json) Write(./candidate.json) Edit(./notes.md) Write(./notes.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+I ran 3 counted trials (237–239) and stopped well short of the 25-trial cap. The harness is at 239/300, so the budget isn't exhausted and I didn't write the Final report.
+
+I stopped because the three trials were the critic's recommended ones. `critique.md` rules out more neighbour, offset or filter-grid runs. I had no economically motivated test left that wasn't a duplicate.
+
+- **Trial 237 (account A, TLT pre6, min_abs_signal 0.015):** n=110, mean 37.1 bps.
+- **Trial 238 (account B, matched offset 7 / post5):** n=110, mean 52.8 bps, S=0.68. It was discarded because S didn't beat the best (1.02) by the 0.2 margin.
+- **Trial 239 (account C, TLT pre4, offset 6, post5, min_abs_signal 0.02):** mean 112 bps, bond leg 35 bps. The critic's kill condition fired: the weakest fold was 0.92, below the unfiltered 1.09, and the placebo t at −10 days was 0.63.
+
+The puzzle where accounts A and B didn't add up to C is resolved. At the matched base, A 37.1 + B 52.8 = 89.9 bps against C's 90.1 bps. So the TLT sizing gain is not an artifact of how events are selected, and my earlier trial-234 note ("unexplained") was a base mismatch.
+
+The filter's weakness is unchanged. It raises the 2009–14 fold and the mean but not the weakest fold, and it raises the placebo t. I kept the sizing branch tagged inconclusive. Best S is still trial 222 (1.02), which I read as the favourable end of a plateau, not an effect.
+
+The session notes are appended to `notes.md`.

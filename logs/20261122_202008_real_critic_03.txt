@@ -1,0 +1,26 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` with the four sections you asked for. I read `program.md`, all 79 rows of `state/journal.tsv` and all of `notes.md`, and ran nothing.
+
+- **KEEP decisions:** The journal has only two. Trial 1 is the automatic baseline KEEP. Trial 13 (SPY/IEF, S 0.45) is the only real one, and it is weak:
+  - Only the 2009-14 fold is above 1.
+  - The five best events make up about 56% of its PnL.
+  - Its bond leg is 1.6 bps, so it is really a stock-only reversal.
+  - A one-day change in signal age drops S from 0.45 to 0.05.
+
+  The next KEEP now needs S above 0.65, which the configs the notes favour can't reach.
+- **Under-explored branches:** Nothing was run to explain why no config works before 2009. Account B (the post-month-end leg) has the cleanest placebo results but is barely tested. The "pressure" in account A comes down to one day's return (day -4 to -3), which isn't checked for a calendar artefact. Threshold and quarterly were closed because they are underpowered, not because they were shown to be wrong.
+- **Parameter fishing:** The trials 45-49 chain at pre6/post5 was chosen because S was 0.41. It contradicts the notes' own finding that days 4-5 add only 1-4 bps. The pre4 window for "H1 holds" was picked after the fact, and the threshold bands and `trigger_frac` were tuned until the gates passed.
+- **A mismatch in trial 61:** The journal row for trial 61 is pre3 with signal_offset 4. The notes describe it as pre5 and use it for a "non-monotone dose-response" claim. That claim is unsupported.
+- **Three next trials:**
+  - Account A with `min_abs_signal` 0.02 on TLT pre4 offset 7. It tests whether pre-month-end pressure grows with drift.
+  - The same config on account B. It tests whether the reversal grows with drift, on the leg with the cleanest placebos.
+  - TLT pre5 with `min_abs_signal` 0.01 and everything else at default. It repairs the mislabeled dose-response point.
+
+Each trial has a prior and a wrong-if condition.
+
+I followed your four-item list and left out the fifth item in `program.md`'s critic prompt (conclusions that call a prior "holds" without meeting its threshold). Say if you want that section added.

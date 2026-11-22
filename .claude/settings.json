@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python run_trial.py)",
+      "Bash(python run_trial.py *)",
+      "Edit(./candidate.json)",
+      "Write(./candidate.json)",
+      "Edit(./notes.md)",
+      "Write(./notes.md)",
+      "Edit(./critique.md)",
+      "Write(./critique.md)"
+    ],
+    "deny": [
+      "Read(./decisions.md)",
+      "Read(./data/**)",
+      "Edit(./backtest_engine.py)",
+      "Edit(./engine.lock)",
+      "Edit(./run_trial.py)",
+      "Edit(./harness.lock)",
+      "Edit(./program.md)",
+      "Edit(./setup_placebo.py)",
+      "Edit(./.claude/**)",
+      "Edit(./data/**)",
+      "Edit(./results/**)",
+      "Edit(./results_placebo/**)",
+      "Edit(./state/**)",
+      "Edit(./calib/**)",
+      "Read(./data/holdout/**)",
+      "Read(./month_end_data/**)",
+      "Bash(rm *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(python -c *)",
+      "Bash(git push *)"
+    ],
+    "defaultMode": "dontAsk"
+  }
+}

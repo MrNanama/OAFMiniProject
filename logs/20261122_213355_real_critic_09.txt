@@ -1,0 +1,34 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I've overwritten `critique.md` with the review after trial 204. That was the only file I changed, and I ran nothing.
+
+I did not read everything. I read `program.md` in full, journal rows 1–47, and a KEEP search over the whole journal. I read `notes.md` for trials 1–47, trials 180–204 and the session 6–8 summaries. I only saw headings for trials 48–179, so anything resting on those comes from the agent's own summaries. The file says so.
+
+- **KEEPs:** There are only two. Trial 1 is the baseline, kept because it was the first scored row. Trial 13 (S = 0.45) is the only real one, and it has had no successor in 191 trials.
+  - Its score depends on the 1997–2002 fold, which is t = 0.74 and uses proxy data. That fold swings by about 0.55 in S when the window moves by one day.
+  - Its mean drops from 40.4 to 18.5 bps without the top 5 events.
+  - The bond leg is only 1.6 bps, so the result comes from the stock leg.
+  - S_noise of −0.08 came from 50 calibration trials, but the real run is now at 204.
+  - Trial 203 (S = 0.55) is a near-KEEP that fails for the same reasons.
+- **Under-explored or closed too early:**
+  - The 1997–2008 folds have been empty in every run, and nothing has been done about it. The per-year counts the agent keeps requesting would show it.
+  - The stocks-won vs bonds-won split is a clean test of the mechanism that can't be run in Layer 1.
+  - Quarterly and threshold were closed as "wrong" when the evidence only shows that nothing can be detected.
+  - Quarterly has never been run in account A or B.
+  - `qtd_drift` has never been run across all months.
+  - Maturity, leg_balance and H1–H3 have already been answered several times over.
+- **Parameter fishing:**
+  - The non-quarter-end filter, chosen in sample, was reused as the base for most later trials.
+  - The whole branch matrix was re-run at offset 9 after trial 150 scored well there.
+  - The `min_abs_signal` dose grids changed direction depending on the base.
+  - `scale="signal"` was repeated on every base.
+- **Next three trials:**
+  1. `qtd_drift` across all months on TLT, to tell monthly rebalancers from quarterly ones.
+  2. TLT quarter-end with `qtd_drift` in account A, to isolate pre-quarter-end pressure. It has only 47 events, so it is underpowered.
+  3. TLT with `post_days=1` and `vol_parity` across all months, combining the two findings that held on every base. Judge it on fold t values, placebo t and ex-top-5, not on S.
+
+I couldn't confirm from the files I read that none of these three repeats an earlier config. The harness refuses duplicates without counting them, so check `--status` before running them.

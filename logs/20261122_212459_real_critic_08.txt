@@ -1,0 +1,19 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` with the review, and I changed nothing else. I read all of `program.md`. I read journal rows 1–47 plus a search for KEEP rows. For `notes.md`, I read trials 1–47 in full, the session 5–7 summaries, and the trial headings for 48–179. I did not read the per-trial entries for trials 48–154 line by line, so anything that depends on them rests on the agent's own summaries.
+
+- **KEEP decisions:** The journal has only two. Trial 1 is the baseline, kept only because it was the first scored row. Trial 13 (S = 0.45) is the other, and it still holds the best score after 166 later trials. Its score is set by a 1997–2002 fold with t = 0.74 that is not significant. That fold swings by about 0.55 in S between neighbouring windows (trials 13, 29, 30). The edge sits in 2009–14 in every config, the trial 13 bond leg is only 1.6 bps, and the "best of N" noise line (S_noise) was calibrated on 50 trials, not 179.
+- **Under-explored:** The sub-period failure in 1997–2008 has not been investigated. Neither has the stocks-won versus bonds-won split, which can't be expressed in the harness. The volatility confound behind the sizing results has not been tested. The quarterly and threshold branches were closed on low power or a simplified model, not on a clean negative. H1, H2 and H3 are over-explored.
+- **Parameter fishing:** I flagged the signal-age sweeps, the `min_abs_signal` dose grids, the `vol_lookback` variants, the threshold band/trigger/hold grid, and the `mtd_drift` target-weight trials, which changed nothing. I also flagged the non-quarter-end month filter, which was chosen after seeing 47 quarter-end events and now underlies about 60 trials.
+- **Three trials to run next:**
+  - IEF with a 1-day reversal exit.
+  - TLT quarter-end with a longer window (`pre_days` 8).
+  - TLT with `min_abs_signal` combined with vol-parity sizing (an alternative is given if that config isn't allowed).
+
+  Each has its economic reason and a "wrong if" condition in the file.
+
+I answered only your four requested parts. The critic prompt in `program.md` also lists a fifth item, on `notes.md` conclusions that claim a prior holds without meeting its threshold. I left it out because your message listed four.

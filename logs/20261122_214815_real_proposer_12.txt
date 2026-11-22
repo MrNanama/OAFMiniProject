@@ -1,0 +1,19 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 160 --output-format text --allowedTools Bash(python run_trial.py) Bash(python run_trial.py *) Read Edit(./candidate.json) Write(./candidate.json) Edit(./notes.md) Write(./notes.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+I ran 4 counted trials (233–236) in this session, not the 25 allowed, and stopped on purpose. The budget isn't exhausted (236/300), so I did not write the Final report.
+
+The critic's advice was to stop running neighbour grids, since each extra trial raises the multiple-testing count for the final test. After the critic's three trials I had no non-duplicate trial with a clear economic reason left. The critic's third trial was a duplicate of trial 49 (not counted), so I ran a nearby `min_abs_signal` of 0.015 instead.
+
+- **Trial 233 (account A, TLT, `min_abs_signal` 0.02):** The mean was 23 bps and the bond leg 3.5, both below the unfiltered runs. The 2009–14 t was 1.48. The critic's kill condition was met, and the placebo was clean. Pre-month-end pressure alone does not grow with drift size.
+- **Trial 234 (account B, same filter):** The mean was 38 bps, up only 7 from the unfiltered 30.7. The 1997–02 fold stayed about 0 and the 2003–08 fold fell. The kill condition was met, so reversal alone does not scale with drift size either.
+- **Trial 235 (account C, TLT pre6 post5, `min_abs_signal` 0.015):** The mean was 90 bps with a bond leg of 31. The folds were 1.21 / 1.96 / 2.77, and S was 0.40. This is the first filter run that lifted the weakest fold. The placebo m10 was 0.51, just over the critic's 0.5 line.
+- **Trial 236 (same base with `vol_parity`):** The bond leg stayed at 33 and all three folds were above 1. The 2003–08 fold missed the ±0.3 clause by 0.03. S was −0.12 because of the placebo penalty (0.76).
+
+Why the filter helps account C a lot but accounts A and B only slightly is unexplained. Layer 1 can't tell overlap from noise. That needs the engine requests already logged: per-year counts and a sign split.
+
+The best S is still trial 222 (1.02). I read it as the favourable end of a plateau, not a real peak. No trial was KEEP. I recorded everything in `notes.md`, including a "Session 11 stop" section.

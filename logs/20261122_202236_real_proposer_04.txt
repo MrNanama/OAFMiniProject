@@ -1,0 +1,19 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 160 --output-format text --allowedTools Bash(python run_trial.py) Bash(python run_trial.py *) Read Edit(./candidate.json) Write(./candidate.json) Edit(./notes.md) Write(./notes.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+I ran 25 counted trials (trials 80–104). The harness total is now 104 of 300, so the budget isn't exhausted and I didn't write the Final report. The session summary and updated prior table are in `notes.md`.
+
+- **No KEEP:** The best new S was 0.50 (trial 104), only 0.05 above the best so far; a KEEP needs more than 0.65.
+- **Critic's trials A and B:** Both priors came out wrong. Adding the `min_abs_signal` filter lifts the pre-month-end leg by about 20 bps, but its placebo t is about 1. It lifts the clean post-month-end reversal leg by only 3–5 bps. So the sizing gain doesn't look like rebalancing flows.
+- **Critic's trial C:** The harness refused it as a duplicate of trial 61, and it wasn't counted. The journal row for trial 61 lists `pre_days` 3, so the critic's mislabel claim stays unresolved. I logged this in `notes.md`.
+- **Quarter-end months:** At `pre_days` 4, `signal_offset` 7, quarter-end months earn about −2 bps (TLT) and 10 bps (IEF), against 103 and 70 bps elsewhere. Excluding them lifts all three accounts and keeps the placebo near zero. I picked that cut after seeing the pattern in-sample, and its sign flipped at other windows, so I treat it as a lead for validation, not a finding.
+- **Post-month-end reversal and signal age:** The post-month-end reversal depends on how old the signal is: about 37, 53 and 43 bps at offsets 5, 7 and 9.
+- **Bond leg:** It scales with bond duration on both accounts, and SHY's is negative. Threshold events still show no edge, even with `hold_days` set to 5.
+- **Still unexplained:** 2009–14 carries every t statistic, and the 1997–2002 fold never beat 1.5. Layer 1 has no test that could explain the earlier folds.
+- **Process:** One run (trial 86) was identical to trial 85, because `pre_days` has no effect on account B. All runs were single `python run_trial.py` commands.
+
+The files I edited are `candidate.json` and `notes.md`.

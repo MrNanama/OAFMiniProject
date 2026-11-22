@@ -1,0 +1,28 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` with the review. I read `program.md`, `state/journal.tsv` and `notes.md`, ran nothing and edited nothing else.
+
+1. **KEEPs on one fold or a few events:**
+   - **Trial 1** is automatic: it was the first scored trial.
+   - **Trial 13 (S = 0.45)** is set by the 1997-02 proxy fold (t = 0.74), and 2009-14 carries the permutation result. If the ex-top-5 figure is the mean of the other 138 events, the top 5 events supply about 56% of total P&L. The bond leg is only 1.6 bps. The neighbouring trials score 0.29 (pre4) and 0.08 (pre6), so 0.45 is a spike.
+   - **Trials 45 and 49** are not KEEPs, but the notes treat them as the most coherent configs. They share the same fold dependence.
+2. **Branches:**
+   - **Abandoned too early:** threshold (the one evaluable TLT run, band 0.03, failed only on fold event counts). H1 account A, which was never run at a different window length. The fixed-information H2 test on gate-passing configs. `mtd_drift` sizing.
+   - **Over-explored:** quarterly (about 47 events per run, so the gaps are within noise), maturity and H3.
+   - **Premise error in trial 35:** a 70/30 fund drifts slightly less per unit of return gap, not more, because w(1−w) is 0.21 at 0.7 and 0.24 at 0.6. So `target_stock_weight` is close to a redundant knob.
+3. **Fishing-like hypotheses:**
+   - the pre6 and post5 chain that led to trial 49
+   - trial 35 (four parameters changed on a backwards premise)
+   - the gate-driven threshold bands, plus the switch to TLT after IEF failed
+   - the repeated `qtd_drift` and `non_quarter_end` runs
+   - the `min_abs_signal` filter, where placebo t rises with filtering
+4. **Three trials to run next:**
+   - **Fixed-information timing:** SPY/TLT, `pre_days` = 5, `signal_offset` = 7, matched to trial 36. It separates the window from the age of the signal.
+   - **Where the pressure arrives:** account A, TLT, `pre_days` = 3, `signal_offset` = 7, matched to trial 38. If the last 3 days hold most of the 6-day return, the "last few days" story has support.
+   - **Gate-passing threshold run:** TLT, band 0.025. It checks whether the 107.7 bps and placebo t of 2.52 from band 0.03 survive with all folds populated, or are generic reversal.
+
+The prompt you gave me lists four items, while `program.md`'s critic prompt has a fifth (notes conclusions that claim a prior holds without meeting its threshold, and priors with no trial that could refute them). I followed your four and did not write that fifth section. A few tag problems appear under item 3: the threshold-on-TLT "holds" has no valid S, and the H3 replication on IEF has permutation p = 0.052.

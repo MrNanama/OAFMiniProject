@@ -1,0 +1,33 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` with the review. I read `program.md` and all of `notes.md`, but only the first 48 rows of `state/journal.tsv` directly. For the later trials I relied on the numbers `notes.md` records. I ran nothing and edited nothing else.
+
+1. **KEEP decisions.**
+   - **Trial 1:** it is only the baseline. Its t comes from 2009-14.
+   - **Trial 13 (S 0.45):** it rests on one fold, 2009-14 (t 2.82), with the other two at 0.74 and 1.00. Ex-top5 is 18.5 of 40.4 bps, and the bond leg is 1.6 bps. Its neighbours score between -0.35 and 0.41, so the KEEP is a noisy draw.
+   - **Near-KEEPs:** trials 66, 104 and 14 have the same problem. S moves 0.2-0.4 from a one-day change, which is as large as the KEEP margin.
+2. **Over-explored branches.** About 50 trials in maturity, leg_balance and H3 added no new information.
+
+   **Under-explored or dropped too early:**
+   - No trial splits by whether stocks or bonds won the month.
+   - The 1997-2008 folds are empty in about 125 trials. This may be a post-2009 regime effect, not a weak fold.
+   - The quarter-end cut was found in-sample, and the notes spent about 20 trials stacking filters on it.
+   - The one-day claim (gain between the closes of day -4 and day -3) was never tested head-on.
+3. **Parameter fishing.**
+   - The signal-age sweeps.
+   - Five `vol_lookback` trials.
+   - The stacked filters ending at trial 104.
+   - Trial 120, which duplicated trial 64 by construction, plus the `signal_scale` variants.
+   - Trial 150, which looks like S-chasing.
+4. **Next trials.**
+   - **A:** TLT, pre4, offset 6, non_quarter_end. This checks whether the month cut survives a different signal age.
+   - **B:** TLT, pre3, offset 7, non_quarter_end. This is the discriminating test of the one-day claim.
+   - **C:** account B, TLT, offset 7, post_days 1, non_quarter_end. This is the narrowest rebalancing-specific claim.
+
+   Each has a stated prediction and a wrong-if condition in the file.
+
+I also added a short section on item (5) from `program.md`. Several "holds" tags in `notes.md` hide a missed threshold. Three priors have no trial that could have refuted them: the H2 S-ordering clause, the maturity bond-leg t clause, and volatility control in sizing.

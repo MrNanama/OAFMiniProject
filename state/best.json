@@ -1,0 +1,26 @@
+{
+  "trial": 222,
+  "S": 1.0217703192770553,
+  "branch": "H2_timing",
+  "hypothesis": "H2 prior (peak at pre 3-5, S falls beyond; wrong if monotonic): SPY/IEF pre5 offset 6 post5, the entry-day neighbour of the new best (trial 220, pre4, S 0.66). A real peak should keep S above about 0.4; S near 0.1 means the KEEP was a one-day spike.",
+  "config": {
+    "stock": "SPY",
+    "bond": "IEF",
+    "event_type": "month_end",
+    "signal": "mtd_return_diff",
+    "months": "all",
+    "target_stock_weight": 0.6,
+    "pre_days": 5,
+    "signal_offset": 6,
+    "post_days": 5,
+    "min_abs_signal": 0.0,
+    "leg_balance": "dollar",
+    "vol_lookback": null,
+    "scale": "fixed",
+    "signal_scale": null,
+    "band": null,
+    "trigger_frac": null,
+    "hold_days": null,
+    "primary_account": "C"
+  }
+}

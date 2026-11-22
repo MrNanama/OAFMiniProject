@@ -1,0 +1,23 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I've overwritten `critique.md`. I didn't run anything or edit any other file.
+
+I read all of `program.md` and the first 47 rows of the journal. I also read `notes.md` for trials 1–47 and 220–242, and the session summaries for sessions 7 and 9. The entries for trials 48–219 I took from the section headers and session summaries, not line by line. The journal's four KEEP rows I checked directly.
+
+**What the critique says:**
+- **KEEPs:** The only real KEEPs are trials 13, 220 and 222, all one SPY/IEF family. Each depends on a single fold or a handful of events:
+  - Trial 13 rests on 2009–14.
+  - Trial 220 passed the 0.2 margin by 0.01 and is carried by the 1997–2002 proxy fold.
+  - Trial 222 (S = 1.02) comes from that same proxy fold, and its neighbours land at 0.14–0.66.
+  - In each, ex-top5 is about 45–48% of the mean.
+- **Under-explored:** The three leads I'd restart are the threshold branch on account A, the light drift filter on the IEF base, and the sign split. The `non_quarter_end` filter was chosen after seeing the data and then reused about 40 times.
+- **Parameter fishing:** Examples are the post_days and offset nudges, the `vol_lookback` runs, the threshold grid, the `min_abs_signal` dose points and the `non_quarter_end` re-runs.
+- **Next three trials:** Each has a stated prediction and a kill condition. They are a light filter on the IEF base, a threshold run on account A, and a short-exit version of trial 240.
+
+I also added a short section 5, on priors tagged "holds" without meeting the threshold. `program.md`'s own critic prompt lists that as item 5, though your prompt had only four items.
+
+The trial proposals need a duplicate check before they're run, because I couldn't check them against all 242 configs.

@@ -1,0 +1,17 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I've overwritten `critique.md` with the four sections you asked for. I ran nothing and edited nothing else.
+
+- **KEEPs resting on one fold or a few events:** The current best, trial 222 (S 1.02), depends on the 1997–2002 fold alone. That fold moved 0.74 → 1.22 as the exit lengthened from 3 to 5 days, while the 2009–14 t fell and the mean stayed flat. No fold in that run is significant, and five events carry about 56% of the mean. Trials 13 and 220 have the same shape, and trial 220 cleared the KEEP bar by only 0.010.
+- **Under-explored or abandoned early:** The stocks-won versus bonds-won split has never been tested, and the proxy fold and per-year breakdowns were never examined. The notes misdescribe trials 233 and 234 (they say pre5 and offset 6, but the journal has pre3 and offset 4). The matched pair 237/238 resolves the puzzle: 37.1 + 52.8 ≈ 90.1 bps. H2 on IEF is missing its pre5 point at offset 9.
+- **Parameter fishing:** Trials 220–232 are a ratchet around one base, relabelled across branches. About 45 trials re-run branches with non-quarter-end months only, on a subset the notes themselves call noise. The vol_lookback, threshold-band and `min_abs_signal` ladders are grids, and 0.015 in trial 235 was picked only because 0.02 was a duplicate.
+- **Three next trials** (each with prediction and kill condition):
+  1. TLT pre6 post5 offset 7 with `min_abs_signal` 0.01, to see whether trial 235's lift in the weakest fold was a one-point fluke.
+  2. TLT account B at quarter-end with `qtd_drift`, to fill the one empty cell.
+  3. IEF pre5 offset 9 post3, to complete the fixed-information timing sweep.
+
+I read only part of the journal (rows 1–47 and 221–241, plus the KEEP rows) and part of `notes.md` (lines 1–272 and 1278–1576, with the rest by trial headings), so the file states that scope. I covered your four items, not the fifth one in `program.md`. I can't see the config hashes, so each proposed trial needs a duplicate check before it runs.

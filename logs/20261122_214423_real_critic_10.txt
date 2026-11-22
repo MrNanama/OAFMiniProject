@@ -1,0 +1,30 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I've overwritten `critique.md` with the four sections you asked for. I didn't run anything or edit any other file.
+
+I read `program.md` and `notes.md` through trial 229. For `state/journal.tsv` I read only rows 1–47 and the four KEEP rows, so claims about trials after 47 rest on the notes entries. I also left out item (5) from the critic prompt in `program.md`, because your prompt listed only four items.
+
+- **KEEPs on one fold:**
+  - The four KEEPs are trials 1, 13, 220 and 222.
+  - The best, trial 222 (S 1.02), is carried by the 1997–2002 proxy fold at 1.22. That fold moves by about 1 t-unit when the exit changes by one day.
+  - It fails `beats_bondonly` under vol_parity, and the 2009–14 t falls to 1.80.
+  - Its neighbours score 0.45 and 0.49, so it looks like the favourable end of a plateau, not a peak.
+  - Trial 220 passed the 0.2 margin by 0.01.
+- **Under-explored:**
+  - The threshold branch was marked "wrong" when it is really untestable at Layer 1, because the event counts never pass the gates.
+  - The bond-leg t clause of the maturity prior has never been checked, because the harness doesn't print it.
+  - Trial 219 (SPY/TLT pre4 offset 6 post5, S 0.39) was dismissed on its S margin, though both legs are positive.
+  - Account B ignores `pre_days`, so four runs varying it were wasted.
+- **Fishing:**
+  - Offset sweeps, `post_days` 1–5 on every base, `non_quarter_end` copies of nearly every branch, `vol_lookback` values and `min_abs_signal` doses.
+  - About 15 maturity-triple trials for a conclusion that was clear after three.
+- **Next trials:**
+  - SPY/SHY pre5 post5 with `min_abs_signal` 0.02. A negative or flat bond leg would point to equity reversal, not rebalancing pressure.
+  - SPY/TLT pre5 post5 with `min_abs_signal` 0.02. It combines the two findings that held on TLT.
+  - SPY/IEF pre5 post5 with `signal_offset` 7. A cliff in S there would mean the 1.02 is proxy-fold noise.
+
+Each next trial has a stated kill condition.

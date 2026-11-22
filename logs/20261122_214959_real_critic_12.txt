@@ -1,0 +1,24 @@
+$ claude -p <prompt> --permission-mode dontAsk --max-turns 20 --output-format text --allowedTools Read Edit(./critique.md) Write(./critique.md) --disallowedTools Read(./data/**) Edit(./run_trial.py) Edit(./backtest_engine.py) Edit(./program.md) Bash(curl *) Bash(wget *) Bash(rm *) Bash(python -c *)
+
+Permission allow rule (.claude\settings.json): Write(./candidate.json) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./candidate.json) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./notes.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./notes.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (.claude\settings.json): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+Permission allow rule (--allowed-tools): Write(./critique.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./critique.md) instead (Edit rules cover all file-editing tools).
+I overwrote `critique.md` and ran nothing. It has the four sections you asked for, plus the fifth item from program.md's critic prompt.
+
+I read program.md in full, journal rows 1–47 plus the four KEEP rows, and notes.md lines 1–272 and 1468–1556. I saw the rest of notes.md only as trial headings, and the middle of the journal not at all. `critique.md` states this scope at the top.
+
+- **KEEP decisions:** The four KEEPs are trials 1, 13, 220 and 222.
+  - Trial 222 (S 1.02, the current best) rests on the 1997–2002 fold alone, and no fold is significant. Its mean did not change across post_days 3, 4 and 5, so only S moved.
+  - Trial 220 passed the margin by 0.0102.
+- **Under-explored branches:** The main finding is that the notes' explanation for the sizing anomaly is wrong. Without the filter, account A (30.3 bps) plus account B (30.7) equals account C (61.4), so the accounts are additive. With the filter on TLT, A (23.2) plus B (38.0) is about 61 bps while C is 95.4, and the event counts differ (99 vs 95). Notes call this "overlap", which can't explain it. The filter may be applied to different events in different accounts, which would put the TLT sizing result in doubt.
+- **Parameter fishing:** Most of trials 220–236 are grids around one base (post_days, offsets, vol_lookback, filter doses, non-quarter-end copies), and several branch labels don't match what changed.
+- **Next trials:**
+  1. Account A, TLT, pre6, offset 7, `min_abs_signal` 0.015.
+  2. Account B, TLT, offset 7, post5, `min_abs_signal` 0.015.
+  3. Account C, TLT, pre4, offset 6, post5, `min_abs_signal` 0.02.
+
+  Trials 1 and 2 are a pair that checks whether A + B matches C's filtered 90 bps and its 110 events.
+- **Fifth item:** Priors where notes tagged "holds" on a miss, and priors no trial could have shown wrong, are listed in section 5.
+
+I couldn't check config hashes, so each proposed trial needs a duplicate check before it runs.
